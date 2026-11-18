@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashmit Gambhir | Mechanical Design Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #121212; --panel: #1a1a1b; --panel-2: #222224; --line: #2c2c2f;
+    --text: #f4f4f5; --muted: #a1a1aa; --dim: #71717a; --chip: #2a2a2d;
+  }
+  body.light {
+    --bg: #fafafa; --panel: #ffffff; --panel-2: #f4f4f5; --line: #e4e4e7;
+    --text: #18181b; --muted: #52525b; --dim: #8a8a93; --chip: #f0f0f2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: Quicksand, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; transition: background .2s, color .2s; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* top bar */
+  .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .top .wrap { height: 56px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { font-weight: 600; font-size: 15px; }
+  .top nav { display: flex; align-items: center; gap: 22px; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .top nav a:hover, .top nav a.on { color: var(--text); }
+  .theme { background: none; border: 0; color: var(--muted); cursor: pointer; display: flex; padding: 4px; }
+  .theme:hover { color: var(--text); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; padding: 56px 0 44px; border-bottom: 1px solid var(--line); }
+  .hero h1 { font-size: 34px; font-weight: 600; letter-spacing: -.01em; }
+  .tagline { font-size: 15px; font-weight: 600; margin-top: 14px; }
+  .status { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .hero ul { margin: 20px 0 0 18px; color: var(--muted); font-size: 15px; }
+  .hero li { margin-bottom: 6px; }
+  .contact-links { display: flex; gap: 10px; margin-top: 22px; font-size: 13px; font-weight: 600; }
+  .contact-links .sep { color: var(--dim); }
+  .contact-links a:hover { text-decoration: underline; }
+  .skillbox { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; align-self: start; }
+  .lbl { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+  .tools { font-size: 13px; font-weight: 600; margin: 8px 0 18px; line-height: 1.9; }
+  .tools span:not(:last-child)::after { content: " · "; color: var(--dim); font-weight: 400; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .chip { background: var(--chip); border: 1px solid var(--line); border-radius: 999px; font-size: 11.5px; padding: 3px 11px; font-weight: 500; color: var(--text); cursor: pointer; }
+  .chip:hover { border-color: var(--muted); }
+  .chip .ar { color: var(--dim); margin-left: 3px; }
+  .more { background: none; border: 0; color: var(--muted); font: inherit; font-size: 12px; margin-top: 10px; cursor: pointer; }
+
+  /* grids */
+  h2.sec { font-size: 20px; font-weight: 600; margin: 40px 0 18px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; cursor: pointer; transition: transform .15s, border-color .15s; display: block; }
+  .card:hover { transform: translateY(-2px); border-color: var(--muted); }
+  .card.wide { grid-column: span 2; }
+  .card .media { aspect-ratio: 1 / 1; border-radius: 6px; overflow: hidden; }
+  .card.wide .media { aspect-ratio: auto; height: calc(100% - 44px); min-height: 200px; }
+  .card h3 { font-size: 14px; font-weight: 600; margin: 12px 2px 0; }
+  .card .date { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); margin: 2px 2px 4px; font-weight: 600; }
+  .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ph { width: 100%; height: 100%; background: radial-gradient(circle at 50% 40%, #d9d9dc, #a9a9ae); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #3f3f46; text-align: center; padding: 16px; }
+  .ph svg { width: 54%; max-width: 160px; opacity: .85; }
+  .ph small { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; opacity: .7; }
+  footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 24px 0 36px; text-align: center; font-size: 12px; color: var(--dim); }
+
+  /* detail page */
+  .back { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); padding: 18px 0; font-weight: 500; }
+  .back:hover { color: var(--text); }
+  .detail { display: grid; grid-template-columns: 180px 1fr; gap: 36px; padding-bottom: 20px; }
+  .toc { position: sticky; top: 76px; align-self: start; border: 1px solid var(--line); border-radius: 12px; padding: 14px 10px; font-size: 12.5px; }
+  .toc .lbl { padding: 0 8px 8px; display: block; }
+  .toc a { display: block; padding: 6px 8px; border-radius: 6px; color: var(--muted); }
+  .toc a:hover { color: var(--text); background: var(--panel-2); }
+  .toc a.sub { padding-left: 16px; font-size: 12px; }
+  .meta { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+  .d-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+  .d-head h1 { font-size: 34px; font-weight: 600; margin-top: 6px; line-height: 1.2; }
+  .d-head p { color: var(--muted); font-size: 14.5px; }
+  .d-head a { font-size: 12.5px; border-bottom: 1px solid var(--muted); white-space: nowrap; font-weight: 600; }
+  .overview { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; margin-top: 22px; }
+  .bigmedia { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+  .bigmedia .ph, .bigmedia img { border-radius: 6px; aspect-ratio: 1 / 1; height: auto; width: 100%; object-fit: cover; display: flex; }
+  .tech { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; font-size: 13.5px; }
+  .tech h4 { font-size: 14px; font-weight: 600; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .tech .grp { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .tech .grp:last-child { border-bottom: 0; padding-bottom: 0; }
+  .tech .grp div { margin-top: 6px; line-height: 1.75; }
+  h2.h { font-size: 20px; font-weight: 600; margin: 40px 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); scroll-margin-top: 80px; }
+  .hl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .hl > div { border-top: 1px solid var(--line); padding-top: 12px; }
+  .hl h5 { font-size: 14.5px; font-weight: 600; margin: 4px 0 6px; }
+  .hl p { font-size: 13.5px; color: var(--muted); }
+  .wr h3 { font-size: 16px; font-weight: 600; margin: 26px 0 8px; scroll-margin-top: 80px; }
+  .wr p { color: var(--muted); font-size: 15px; margin-bottom: 10px; }
+  .wr ul { color: var(--muted); font-size: 15px; margin: 0 0 10px 18px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 18px 0 6px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .stat b { font-size: 22px; font-weight: 700; display: block; line-height: 1.2; }
+  .stat span { font-size: 12px; color: var(--dim); }
+  .note { border: 1px dashed var(--line); border-radius: 10px; padding: 12px 14px; color: var(--muted); font-size: 13px; margin-top: 18px; }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; padding-top: 36px; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .card.wide { grid-column: span 2; }
+    .card.wide .media { aspect-ratio: 16 / 9; height: auto; }
+    .detail { grid-template-columns: 1fr; }
+    .toc { display: none; }
+    .overview, .hl { grid-template-columns: 1fr; }
+    .d-head { flex-direction: column; align-items: start; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Ashmit Gambhir</a>
+    <nav>
+      <a href="#" id="nav-about" class="on">About</a>
+      <a href="#experience-list" id="nav-exp">Experience</a>
+      <button class="theme" id="theme" aria-label="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<script>
+/* ---------- placeholder art (swap for <img> once photos are ready) ---------- */
+const ICONS = {
+  finger: '<svg viewBox="0 0 120 120" fill="none" stroke="#3f3f46" stroke-width="3" stroke-linecap="round"><rect x="20" y="88" width="80" height="14" rx="3"/><rect x="48" y="58" width="16" height="30" rx="5"/><rect x="50" y="32" width="14" height="24" rx="5" transform="rotate(-18 57 44)"/><rect x="58" y="14" width="12" height="18" rx="5" transform="rotate(-38 64 23)"/><circle cx="56" cy="58" r="3"/><circle cx="59" cy="33" r="3"/></svg>',
+  device: '<svg viewBox="0 0 120 120" fill="none" stroke="#3f3f46" stroke-width="3"><ellipse cx="60" cy="60" rx="34" ry="34"/><ellipse cx="60" cy="60" rx="22" ry="22"/><path d="M60 26v10M60 84v10"/></svg>',
+  chamber: '<svg viewBox="0 0 120 120" fill="none" stroke="#3f3f46" stroke-width="3"><rect x="34" y="28" width="52" height="66" rx="6"/><rect x="28" y="22" width="64" height="8" rx="2"/><rect x="28" y="92" width="64" height="8" rx="2"/><circle cx="60" cy="58" r="10"/><path d="M86 48h14M86 68h14M20 58h14"/></svg>',
+  heat: '<svg viewBox="0 0 120 120" fill="none" stroke="#3f3f46" stroke-width="3" stroke-linecap="round"><path d="M22 96V24M22 96h76"/><path d="M28 40c16 6 26 20 36 32s20 18 30 20"/><path d="M28 64c16 4 26 12 36 18s20 10 30 10" stroke-dasharray="5 6"/></svg>',
+  arm: '<svg viewBox="0 0 120 120" fill="none" stroke="#3f3f46" stroke-width="3" stroke-linecap="round"><rect x="24" y="92" width="34" height="10" rx="2"/><path d="M41 92V70l26-24 22 10"/><circle cx="41" cy="70" r="5"/><circle cx="67" cy="46" r="5"/><path d="M89 56v18l-4 8h8l-4-8"/></svg>',
+  clamp: '<svg viewBox="0 0 120 120" fill="none" stroke="#3f3f46" stroke-width="3"><rect x="22" y="30" width="76" height="50" rx="4"/><path d="M14 30h12v50H14M106 30H94v50h12"/><rect x="40" y="44" width="40" height="22" rx="3"/></svg>',
+  mold: '<svg viewBox="0 0 120 120" fill="none" stroke="#3f3f46" stroke-width="3"><path d="M24 70c0-18 14-28 36-28s36 10 36 28-12 20-20 20H44c-8 0-20-2-20-20z"/><path d="M60 20v22"/><circle cx="44" cy="66" r="5"/><circle cx="76" cy="66" r="5"/></svg>',
+  cnc: '<svg viewBox="0 0 120 120" fill="none" stroke="#3f3f46" stroke-width="3"><rect x="20" y="70" width="80" height="26" rx="2"/><path d="M36 70v-8h48v8"/><rect x="54" y="18" width="12" height="26"/><path d="M60 44v14l-4 4h8l-4-4"/></svg>',
+  baja: '<svg viewBox="0 0 120 120" fill="none" stroke="#3f3f46" stroke-width="3"><circle cx="32" cy="80" r="14"/><circle cx="90" cy="80" r="14"/><path d="M32 80l14-30h30l14 30M46 50l8-16h16"/></svg>',
+  code: '<svg viewBox="0 0 120 120" fill="none" stroke="#3f3f46" stroke-width="3" stroke-linecap="round"><path d="M44 40L24 60l20 20M76 40l20 20-20 20M66 30L54 90"/></svg>',
+  vr: '<svg viewBox="0 0 120 120" fill="none" stroke="#3f3f46" stroke-width="3"><rect x="18" y="40" width="84" height="40" rx="12"/><circle cx="42" cy="60" r="10"/><circle cx="78" cy="60" r="10"/></svg>',
+};
+const ph = (icon, label) => `<div class="ph">${ICONS[icon]}<small>${label || 'Photo coming'}</small></div>`;
+const media = (p) => p.img ? `<img src="${p.img}" alt="${p.title}">` : ph(p.icon, p.phLabel);
+
+/* ---------- content ---------- */
+const PROJECTS = [
+  {
+    id: 'robotic-finger', title: 'Robotic Finger', wide: true, icon: 'finger', phLabel: 'Build in progress',
+    meta: 'Personal project · November 2026',
+    sub: 'Tendon-driven underactuated finger prototype.',
+    tech: { 'Engineering': ['Tendon routing', 'Underactuation', 'Joint clearance design'], 'Analysis & methods': ['Parametric CAD', 'Interference checks', '3D printing'], 'Tools & technologies': ['MG996R servo', 'Arduino Nano', 'Torsion springs', 'PLA'] },
+    highlights: [
+      ['01 / Actuation', 'One motor, three joints', 'A single servo pulls one tendon through all three segments. Torsion springs at each joint return the finger and set which joint closes first.'],
+      ['02 / Joints', 'Built-in hard stops', 'Each joint has a flat stop face that blocks it from bending backward, and relief faces that meet at exactly 90° of flexion.'],
+      ['03 / Fit', 'Clearance picked by test prints', 'I made test joints at 0.2, 0.3 and 0.4 mm clearance to print and compare, so the final parts pivot freely without side play.'],
+    ],
+    sections: [
+      ['Design goal', '<p>I wanted a finger that could wrap around objects of different shapes using only one motor. Human fingers do this because the joints close in sequence and stop when they touch something. An underactuated tendon design copies that with one cable and springs.</p>'],
+      ['Joint geometry', '<p>Each segment has a fork on one end and a tongue on the other, pinned with an M3 screw. I put the pin at mid-thickness so the back stop faces and the palm-side relief faces both work around the same center. The relief planes run at 45° through the pin, so they meet at 90° of bend.</p>'],
+      ['Tendon and spool', '<p>The tendon runs through a 2 mm channel 6 mm below the pin centers. Three joints each turning 90° need about 28 mm of tendon travel. I sized the spool at a 12 mm radius so a 180° servo turn gives about 37 mm, which leaves margin.</p>'],
+      ['Designing without the parts in hand', '<p>My servo and springs were shipping home while I printed on campus, so I could not measure them first. I built tolerance into the design instead: an oversize servo pocket, round mounting holes, two clearance sets and six spring anchor holes per joint so I can tune preload during assembly.</p>'],
+    ],
+    note: 'Assembly, grip testing and cycle testing happen over Thanksgiving break. Photos and results will be added here.',
+  },
+  {
+    id: 'storc', title: 'STORC Medical Device', icon: 'device', meta: 'Product Engineering Intern · June – August 2026',
+    sub: 'Medical device components for a maternal health startup.',
+    stats: [['30%', 'projected cost reduction'], ['15+', 'design iterations'], ['15+', 'drawings released'], ['3', 'prototypes tested']],
+    tech: { 'Engineering': ['DFM', 'GD&T', 'Material selection', 'Prototyping'], 'Analysis & methods': ['Abaqus FEA', 'Von Mises stress', 'Fit and function testing'], 'Tools & technologies': ['Fusion 360', 'Abaqus'] },
+    highlights: [
+      ['01 / Design', 'Concept to release', 'Took two components through 15+ CAD revisions: concept geometry first, then manufacturability changes, then tolerance updates after assembly tests.'],
+      ['02 / Cost', '30% lower part cost', 'Compared 5+ material and process options on durability, environment, tooling and lead time, and found a cheaper route with the same performance.'],
+      ['03 / Validation', 'Checked before building', 'Ran FEA on the real load cases to find high-stress areas and fix the geometry before more prototypes.'],
+    ],
+    sections: [
+      ['Design iteration and drawings', '<p>Both components went through 15+ revisions in Fusion 360. The released package had 15+ drawings, with GD&amp;T only on the features that locate the part.</p>'],
+      ['Material and manufacturing evaluation', '<p>I compared 5+ material and manufacturing options on durability, environmental exposure, production feasibility, tooling and lead time. This found a lower cost approach that cut projected part cost by 30% without giving up performance.</p>'],
+      ['Structural validation', '<ul><li>Built an Abaqus model from the CAD geometry</li><li>Applied material properties, fixed constraints and representative loads</li><li>Meshed the part and used von Mises stress to find high-stress regions</li><li>Used the results to refine the geometry before more prototypes</li></ul>'],
+      ['Prototype validation', '<p>I built and tested three prototype assemblies and fed what I learned from each back into the CAD to fix fit and function issues early.</p>'],
+    ],
+  },
+  {
+    id: 'durability-chamber', title: 'Durability Test Chamber', icon: 'chamber', meta: 'Energy Transport Research Lab · 2025 – 2026',
+    sub: 'Pressure vessel for accelerated condensation durability testing.',
+    stats: [['60 kPa', 'steam test pressure'], ['2-axis', 'optical access'], ['NI DAQ', 'instrumented']],
+    tech: { 'Engineering': ['Pressure vessel design', 'Flange and seal design', 'Instrumentation'], 'Analysis & methods': ['ASTM G154 reference', 'Leak and pressure checks'], 'Tools & technologies': ['CAD', 'NI DAQ', 'Thermocouples', 'Pressure transducers'] },
+    highlights: [
+      ['01 / Pressure', 'Holds vacuum and steam', 'Designed the flanges and seals to keep a reliable boundary under both vacuum and pressurized steam.'],
+      ['02 / Access', 'Viewports and service door', 'Viewports on two axes for imaging, and a door so samples change without taking the chamber apart.'],
+      ['03 / Build', 'Done means it holds pressure', 'Checked feedthroughs, coolant routing and door clearance in hardware, and called it done once it held pressure.'],
+    ],
+    sections: [
+      ['Design requirements', '<ul><li><b>Pressure containment:</b> flange and seal system for vacuum and pressurized steam</li><li><b>Optical access:</b> viewports along two axes</li><li><b>Sample access:</b> a service door for quick swaps</li><li><b>Instrumentation:</b> thermocouple and pressure feedthroughs placed around each measurement</li></ul>'],
+      ['Build and instrumentation', '<p>Some details mattered more in hardware than they looked in CAD. I checked feedthrough placement, coolant routing to the cold plate and service door clearance during the build. The final setup has a heater supply, NI DAQ, thermocouple feedthroughs and a cooled sample stage.</p>'],
+      ['Reference testing method', '<p>I used QUV weathering per ASTM G154 as the reference. That cycle mixes UV, water spray and condensation, with published acceleration factors up to 20× moderate climates. The goal was a similar correlation for pure steam condensation.</p>'],
+    ],
+  },
+  {
+    id: 'condensation', title: 'Condensation Heat Transfer', icon: 'heat', meta: 'Undergraduate Research · October 2025 – May 2026',
+    sub: 'Testing engineered surfaces for better condensers.',
+    stats: [['50+', 'experiments'], ['10+', 'surfaces tested'], ['~2×', 'HTC after degassing fix']],
+    tech: { 'Engineering': ['Heat transfer', 'Surface fabrication', 'Experimental design'], 'Analysis & methods': ['1D conduction heat flux', 'Root cause analysis', 'Uncertainty sources'], 'Tools & technologies': ['Thermocouples', 'Vacuum system', 'Imaging', 'Excel'] },
+    highlights: [
+      ['01 / Loop', 'Instrumented steam loop', 'A boiler makes pure steam that condenses on a cooled sample, with vacuum to pull out non-condensable gases.'],
+      ['02 / Measurement', 'Four-thermocouple heat flux', 'Thermocouples along an insulated conduction cylinder give the gradient for heat flux and surface temperature.'],
+      ['03 / Root cause', 'Found a hidden bias', 'Dissolved air was lowering the measured coefficient. Better degassing recovered the expected trend and nearly doubled it.'],
+    ],
+    sections: [
+      ['The test loop', '<p>Steam condenses on a cooled sample inside the test chamber. Thermocouples and pressure sensors log each run, and a viewport lets me watch filmwise and dropwise condensation. I ran 50+ experiments across 10+ engineered surfaces.</p>'],
+      ['Heat flux measurement', '<p>Four thermocouples on a conduction cylinder with known area and conductivity measure the gradient. PTFE insulation keeps heat flow one-dimensional. Good data depends on thermocouple placement, insulation and waiting for steady state.</p>'],
+      ['Validating the rig', '<p>The coefficient kept dropping as subcooling went up. That was not random noise, it was dissolved air building up at the surface and adding resistance. After I improved the degassing process the expected trend came back and I measured nearly double the heat transfer coefficient.</p>'],
+    ],
+  },
+  {
+    id: 'novoprint', title: 'NovoPrint Robot Arm', icon: 'arm', meta: 'ASME · Hot-End Design Lead · October 2025 – Present',
+    sub: 'Multi-material hot end for a six-axis printing arm.',
+    stats: [['6+', 'part subsystem'], ['8+', 'parts integrated'], ['10+', 'calibration tests']],
+    tech: { 'Engineering': ['Thermal design', 'Concentricity', 'Assembly integration'], 'Analysis & methods': ['Calibration testing', 'Root cause analysis'], 'Tools & technologies': ['Fusion 360', '3D printing'] },
+    highlights: [
+      ['01 / Alignment', 'Wrist to nozzle', 'Designed the mount to hold alignment between the robot wrist and nozzle, since that sets print accuracy.'],
+      ['02 / Integration', 'Clearing the arm', 'Rerouted the filament feed so it never hits the joints across the full range of motion, a problem that only showed up in testing.'],
+      ['03 / Thermal', 'Heat break balance', 'Enough heat to melt filament, not so much that it softens early and jams. Tuned over 10+ calibration runs.'],
+    ],
+    sections: [
+      ['The subsystem', '<p>I led the CAD for a 6+ part hot end and modeled three of the core parts. Keeping the heat break, heater block and nozzle concentric keeps the filament path smooth, so accurate geometry was a big part of the work.</p>'],
+      ['Assembly and integration', '<p>I assembled and validated 8+ printed and mechanical parts. The filament tube routing was a constraint that wasn\'t obvious in CAD and had to be solved on the real arm.</p>'],
+      ['Heat break thermal design', '<p>I adjusted temperature settings, measured extrusion flow and repeated until flow was consistent across the range the arm uses.</p>'],
+    ],
+  },
+  {
+    id: 'powerlatch', title: 'PowerLatch', icon: 'clamp', meta: 'Course project · Product design',
+    sub: 'Laptop clamp that holds a power bank behind the screen.',
+    stats: [['10', 'part drawing package'], ['H9/d9', 'rod running fit'], ['$0.58–0.73', 'molded grip cost']],
+    tech: { 'Engineering': ['Concept selection', 'Drawings', 'ISO fits'], 'Analysis & methods': ['User interviews', 'Pugh matrix', 'aPriori costing'], 'Tools & technologies': ['CAD', 'aPriori'] },
+    highlights: [
+      ['01 / Concept', 'From interviews', 'Students said outlet access limits where they can work. A Pugh matrix picked spring-loaded telescoping rods.'],
+      ['02 / Safety', 'Enclosed springs', 'Springs sit inside the rods so they can\'t catch hair or skin.'],
+      ['03 / Tolerance', 'Fit by process', 'ISO fits for machined rods, a numeric tolerance for the molded ABS grip to match molding variation.'],
+    ],
+    sections: [
+      ['Drawing package', '<p>Exploded assembly, BOM, orthographic and section views, and detail drawings for each made part. Tolerances only on pin holes, rod diameters and grip depth.</p>'],
+      ['Materials and cost', '<p>ABS for molded parts, aluminum tubing for rods, soft rubber pads at contact. aPriori put the side grip at $0.58 to $0.73 across five regions.</p>'],
+    ],
+  },
+  {
+    id: 'moldflow', title: 'Moldflow Simulation', icon: 'mold', meta: 'Course project · Manufacturing',
+    sub: 'Fixing fill and warpage on a game controller housing.',
+    stats: [['3,640', 'gate locations evaluated'], ['+22.6 cm', 'flow from pressure'], ['+17.2 cm', 'flow from temperature']],
+    tech: { 'Engineering': ['Injection molding', 'Gate design', 'DFM'], 'Analysis & methods': ['Dual-domain mesh', 'Spiral flow experiment'], 'Tools & technologies': ['Autodesk Moldflow'] },
+    highlights: [
+      ['01 / Gate', 'Software vs me', 'Compared Moldflow\'s best gate with my own pick to understand the tradeoffs.'],
+      ['02 / Geometry', 'Fix the part, not the process', 'Thicker hard-to-fill walls, a wider edge gate and vents beat simply moving the gate.'],
+      ['03 / Validation', 'Checked against experiment', 'A spiral flow test showed injection pressure mattered more than melt temperature.'],
+    ],
+    sections: [
+      ['Results', '<p>Thin outer walls cooled much faster than the thick handle joints, which risks sink and warpage. Pressure was highest near the gate and dropped toward the far corners, and air traps formed where the melt front arrived last.</p>'],
+      ['Validation', '<p>Raising pressure from 31 to 47 MPa at 163 °C added 22.6 cm of flow. Raising melt temperature 27 °C at 39 MPa added 17.2 cm. Simulated lengths ran longer than theory, which pointed to assumptions in the theoretical model.</p>'],
+    ],
+  },
+  {
+    id: 'cnc', title: 'CNC Machining & CAM', icon: 'cnc', meta: 'Course project · Manufacturing',
+    sub: 'Mold cavity designed and programmed for machining.',
+    stats: [['4', 'machining operations'], ['1/16 in', 'min inside radius'], ['2°', 'min draft']],
+    tech: { 'Engineering': ['Design for machining', 'Toolpath planning'], 'Analysis & methods': ['Material removal simulation', 'Collision checks'], 'Tools & technologies': ['Fusion 360 CAM', 'G-code'] },
+    highlights: [
+      ['01 / DFM', 'Machinable by design', 'Every inside corner fits the end mill and every wall has draft.'],
+      ['02 / Strategy', 'Rough then finish', 'Roughing, re-roughing, contour and horizontal finishing, each with the right tool and stepover.'],
+      ['03 / Verify', 'Simulate before cutting', 'Ran material removal sims to catch collisions and confirm the work coordinates.'],
+    ],
+    sections: [
+      ['Cycle time', '<ul><li>Roughing: 4:38</li><li>Re-roughing: 10:14</li><li>Contour finishing: 3:36</li><li>Horizontal finishing: 5:18</li></ul>'],
+      ['Tool entry', '<p>Lead-in, lead-out, plunge and ramp moves controlled how the tool entered the stock, which cut tool load and smoothed the process.</p>'],
+    ],
+  },
+  {
+    id: 'baja', title: 'Baja SAE Drivetrain', icon: 'baja', meta: 'Drivetrain Engineer · March 2026 – Present',
+    sub: 'Coastdown testing to find drivetrain losses.',
+    tech: { 'Engineering': ['Drivetrain', 'Vehicle testing'], 'Analysis & methods': ['Coastdown testing', 'Root cause analysis'], 'Tools & technologies': ['Excel'] },
+    highlights: [
+      ['01 / Method', 'Coastdown testing', 'Used stopping distance to estimate the resistive forces on the vehicle.'],
+      ['02 / Compare', 'Four configurations', 'Compared 2WD, 4WD, CVT and propshaft setups to find where energy goes.'],
+      ['03 / Repeat', 'A method the team can reuse', 'Set up a repeatable test procedure for future cars.'],
+    ],
+    sections: [],
+  },
+];
+
+const EXPERIENCE = [
+  { id: 'synchrony', title: 'Synchrony', icon: 'code', date: 'Aug 2026 — Present', role: 'Emerging Technology Intern', body: '<ul><li>Building Python AI tools with AWS Bedrock and agentic AI to automate security engineering workflows</li><li>Using Terraform infrastructure as code and CloudBees CI/CD to automate cloud deployments</li></ul>' },
+  { id: 'storc-exp', title: 'STORC', icon: 'device', date: 'Jun 2026 — Aug 2026', role: 'Product Engineering Intern', link: 'storc' },
+  { id: 'etl', title: 'Energy Transport Lab', icon: 'heat', date: 'Oct 2025 — May 2026', role: 'Undergraduate Research Assistant', link: 'condensation' },
+  { id: 'neurotech', title: 'NeuroTech UIUC', icon: 'vr', date: 'Sep 2025 — May 2026', role: 'Researcher', body: '<ul><li>Built a VR learning platform in Unity for MCB 460</li><li>Modeled 10+ environments and 3D assets in Blender</li><li>Programmed navigation, object interaction and data visualization in C#</li></ul>' },
+];
+
+const TOOLS = ['SolidWorks', 'Creo', 'Fusion 360', 'CATIA', 'AutoCAD', 'ANSYS', 'Abaqus', 'Moldflow', 'Fusion CAM', 'Python', 'MATLAB', 'C#'];
+const SKILLS = [
+  ['Underactuation', 'robotic-finger'], ['DFM', 'storc'], ['FEA', 'storc'], ['GD&T', 'powerlatch'],
+  ['Pressure Vessels', 'durability-chamber'], ['Heat Transfer', 'condensation'], ['Thermal Design', 'novoprint'],
+  ['Injection Molding', 'moldflow'], ['CNC / CAM', 'cnc'], ['Tolerance Analysis', 'powerlatch'],
+  ['Instrumentation', 'durability-chamber'], ['Vehicle Testing', 'baja'],
+];
+
+/* ---------- views ---------- */
+const app = document.getElementById('app');
+let showAllSkills = false;
+
+function home() {
+  const chips = (showAllSkills ? SKILLS : SKILLS.slice(0, 4))
+    .map(([s, id]) => `<a class="chip" href="#${id}">${s}<span class="ar">↗</span></a>`).join('');
+  app.innerHTML = `
+  <section class="hero">
+    <div>
+      <h1>Ashmit Gambhir</h1>
+      <div class="tagline">Mechanical Design · Product Development</div>
+      <div class="status">Open to Summer 2027 internships</div>
+      <ul>
+        <li>Mechanical engineering at the University of Illinois Urbana-Champaign, class of 2028.</li>
+        <li>Previously at STORC and the Energy Transport Research Lab. Now interning at Synchrony.</li>
+      </ul>
+      <div class="contact-links">
+        <a href="mailto:ashmitgambhir@gmail.com">Email</a><span class="sep">·</span>
+        <a href="https://www.linkedin.com/in/ashmit-gambhir" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <aside class="skillbox">
+      <div class="lbl">Tools</div>
+      <div class="tools">${TOOLS.map(t => `<span>${t}</span>`).join('')}</div>
+      <div class="lbl">Technical skills</div>
+      <div class="chips">${chips}</div>
+      <button class="more" id="more">${showAllSkills ? 'Show less ⌃' : `Show ${SKILLS.length - 4} more skills ⌄`}</button>
+    </aside>
+  </section>
+
+  <h2 class="sec">Projects</h2>
+  <div class="grid">
+    ${PROJECTS.map(p => `
+      <a class="card ${p.wide ? 'wide' : ''}" href="#${p.id}">
+        <div class="media">${media(p)}</div>
+        <h3>${p.title}</h3>
+      </a>`).join('')}
+  </div>
+
+  <h2 class="sec" id="experience-list">Experience</h2>
+  <div class="grid">
+    ${EXPERIENCE.map(e => `
+      <a class="card" href="#${e.link || e.id}">
+        <div class="media">${ph(e.icon, e.role)}</div>
+        <h3>${e.title}</h3>
+        <div class="date">${e.date}</div>
+      </a>`).join('')}
+  </div>
+  <footer>© 2026 Ashmit Gambhir.</footer>`;
+  document.getElementById('more').onclick = () => { showAllSkills = !showAllSkills; home(); };
+}
+
+function projectPage(p) {
+  const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const toc = [
+    ['Project overview', 'top-ov'], ['Design highlights', 'top-hl'],
+    ...(p.sections.length ? [['Technical write-up', 'top-wr']] : []),
+  ];
+  const subs = p.sections.map(([h], i) => `<a class="sub" href="#${p.id}" data-jump="s-${i}">${i + 1}. ${h}</a>`).join('');
+  app.innerHTML = `
+  <a class="back" href="#">← Back to Home</a>
+  <div class="detail">
+    <nav class="toc">
+      <span class="lbl">On this page</span>
+      ${toc.map(([t, id]) => `<a href="#${p.id}" data-jump="${id}">${t}</a>`).join('')}
+      ${subs}
+    </nav>
+    <article>
+      <div class="d-head" id="top-ov">
+        <div>
+          <div class="meta">${p.meta}</div>
+          <h1>${p.title}</h1>
+          <p>${p.sub}</p>
+        </div>
+        ${p.sections.length ? `<a href="#${p.id}" data-jump="top-wr">Technical write-up ↓</a>` : ''}
+      </div>
+      <div class="overview">
+        <div class="bigmedia">${media(p)}</div>
+        <div class="tech">
+          <h4>Technical Overview</h4>
+          ${Object.entries(p.tech).map(([k, v]) => `<div class="grp"><div class="lbl">${k}</div><div>${v.join('<br>')}</div></div>`).join('')}
+        </div>
+      </div>
+      ${p.stats ? `<div class="stats">${p.stats.map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('')}</div>` : ''}
+      <h2 class="h" id="top-hl">Design highlights</h2>
+      <div class="hl">${p.highlights.map(([k, h, t]) => `<div><div class="meta">${k}</div><h5>${h}</h5><p>${t}</p></div>`).join('')}</div>
+      ${p.sections.length ? `<h2 class="h" id="top-wr">Technical write-up</h2>
+      <div class="wr">${p.sections.map(([h, b], i) => `<h3 id="s-${i}">${i + 1}. ${h}</h3>${b}`).join('')}</div>` : ''}
+      ${p.note ? `<div class="note">${p.note}</div>` : ''}
+    </article>
+  </div>
+  <footer>© 2026 Ashmit Gambhir.</footer>`;
+  app.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', ev => {
+    ev.preventDefault();
+    document.getElementById(a.dataset.jump)?.scrollIntoView({ behavior: 'smooth' });
+  }));
+}
+
+function expPage(e) {
+  app.innerHTML = `
+  <a class="back" href="#">← Back to Home</a>
+  <article style="max-width:720px">
+    <div class="meta">${e.date}</div>
+    <div class="d-head"><div><h1>${e.title}</h1><p>${e.role}</p></div></div>
+    <div class="wr" style="margin-top:20px">${e.body}</div>
+  </article>
+  <footer>© 2026 Ashmit Gambhir.</footer>`;
+}
+
+function route() {
+  const id = location.hash.slice(1);
+  const p = PROJECTS.find(x => x.id === id);
+  const e = EXPERIENCE.find(x => x.id === id);
+  if (p) projectPage(p);
+  else if (e) expPage(e);
+  else { home(); if (id === 'experience-list') document.getElementById(id).scrollIntoView(); }
+  if (p || e) window.scrollTo(0, 0);
+  document.getElementById('nav-about').classList.toggle('on', !p && !e);
+}
+window.addEventListener('hashchange', route);
+route();
+
+/* theme toggle */
+document.getElementById('theme').onclick = () => {
+  document.body.classList.toggle('light');
+  try { localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark'); } catch (_) {}
+};
+try { if (localStorage.getItem('theme') === 'light') document.body.classList.add('light'); } catch (_) {}
+</script>
+</body>
+</html>
