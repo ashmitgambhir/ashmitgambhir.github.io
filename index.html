@@ -61,6 +61,12 @@
   .card h3 { font-size: 14px; font-weight: 600; margin: 12px 2px 0; }
   .card .date { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); margin: 2px 2px 4px; font-weight: 600; }
   .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  img.contain { object-fit: contain !important; background: #fff; padding: 10px; }
+  img.contain[src*='storc'] { background: #2b3a55; padding: 0; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .gallery figure { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+  .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border-radius: 6px; display: block; }
+  .gallery figcaption { font-size: 12.5px; color: var(--muted); margin: 8px 2px 0; }
   .ph { width: 100%; height: 100%; background: radial-gradient(circle at 50% 40%, #d9d9dc, #a9a9ae); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #3f3f46; text-align: center; padding: 16px; }
   .ph svg { width: 54%; max-width: 160px; opacity: .85; }
   .ph small { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; opacity: .7; }
@@ -83,6 +89,7 @@
   .overview { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; margin-top: 22px; }
   .bigmedia { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
   .bigmedia .ph, .bigmedia img { border-radius: 6px; aspect-ratio: 1 / 1; height: auto; width: 100%; object-fit: cover; display: flex; }
+  .bigmedia img { display: block; }
   .tech { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; font-size: 13.5px; }
   .tech h4 { font-size: 14px; font-weight: 600; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
   .tech .grp { padding: 14px 0; border-bottom: 1px solid var(--line); }
@@ -144,33 +151,66 @@ const ICONS = {
   cnc: '<svg viewBox="0 0 120 120" fill="none" stroke="#3f3f46" stroke-width="3"><rect x="20" y="70" width="80" height="26" rx="2"/><path d="M36 70v-8h48v8"/><rect x="54" y="18" width="12" height="26"/><path d="M60 44v14l-4 4h8l-4-4"/></svg>',
   baja: '<svg viewBox="0 0 120 120" fill="none" stroke="#3f3f46" stroke-width="3"><circle cx="32" cy="80" r="14"/><circle cx="90" cy="80" r="14"/><path d="M32 80l14-30h30l14 30M46 50l8-16h16"/></svg>',
   code: '<svg viewBox="0 0 120 120" fill="none" stroke="#3f3f46" stroke-width="3" stroke-linecap="round"><path d="M44 40L24 60l20 20M76 40l20 20-20 20M66 30L54 90"/></svg>',
+  gear: '<svg viewBox="0 0 120 120" fill="none" stroke="#3f3f46" stroke-width="3"><circle cx="60" cy="60" r="34"/><circle cx="60" cy="60" r="10"/><circle cx="60" cy="20" r="5"/><circle cx="100" cy="60" r="5"/><circle cx="60" cy="100" r="5"/><circle cx="20" cy="60" r="5"/><circle cx="88" cy="32" r="5"/><circle cx="32" cy="88" r="5"/><circle cx="88" cy="88" r="5"/><circle cx="32" cy="32" r="5"/></svg>',
   vr: '<svg viewBox="0 0 120 120" fill="none" stroke="#3f3f46" stroke-width="3"><rect x="18" y="40" width="84" height="40" rx="12"/><circle cx="42" cy="60" r="10"/><circle cx="78" cy="60" r="10"/></svg>',
 };
 const ph = (icon, label) => `<div class="ph">${ICONS[icon]}<small>${label || 'Photo coming'}</small></div>`;
-const media = (p) => p.img ? `<img src="${p.img}" alt="${p.title}">` : ph(p.icon, p.phLabel);
+const media = (p) => p.img ? `<img src="${p.img}" alt="${p.title}" class="${p.fit === 'contain' ? 'contain' : ''}">` : ph(p.icon, p.phLabel);
 
 /* ---------- content ---------- */
 const PROJECTS = [
   {
-    id: 'robotic-finger', title: 'Robotic Finger', wide: true, icon: 'finger', phLabel: 'Build in progress',
+    id: 'robotic-finger', title: 'Robotic Finger', wide: true, icon: 'finger', img: 'images/finger-card.jpg',
     meta: 'Personal project · November 2026',
-    sub: 'Tendon-driven underactuated finger prototype.',
-    tech: { 'Engineering': ['Tendon routing', 'Underactuation', 'Joint clearance design'], 'Analysis & methods': ['Parametric CAD', 'Interference checks', '3D printing'], 'Tools & technologies': ['MG996R servo', 'Arduino Nano', 'Torsion springs', 'PLA'] },
+    sub: 'A one-motor finger that wraps around objects of different shapes.',
+    stats: [['1', 'motor driving 3 joints'], ['3', 'objects held in testing'], ['~8–25 mm', 'grip range'], ['15', 'printed parts']],
+    tech: { 'Engineering': ['Tendon-driven actuation', 'Underactuation', 'Joint clearance design', 'Elastic joint return'], 'Analysis & methods': ['Tendon travel sizing', 'Clearance test prints', 'Hands-on debugging and iteration'], 'Tools & technologies': ['Parametric CAD', 'FDM 3D printing (PLA)', 'MG995 servo', 'Arduino Nano', 'Braided line tendon'] },
     highlights: [
-      ['01 / Actuation', 'One motor, three joints', 'A single servo pulls one tendon through all three segments. Torsion springs at each joint return the finger and set which joint closes first.'],
-      ['02 / Joints', 'Built-in hard stops', 'Each joint has a flat stop face that blocks it from bending backward, and relief faces that meet at exactly 90° of flexion.'],
-      ['03 / Fit', 'Clearance picked by test prints', 'I made test joints at 0.2, 0.3 and 0.4 mm clearance to print and compare, so the final parts pivot freely without side play.'],
+      ['01 / Actuation', 'One motor, three joints', 'A servo winds a braided line onto a spool. The line runs along the palm side through all three segments, so pulling it curls the whole finger.'],
+      ['02 / Return', 'Springs out, elastic in', 'The torsion springs I designed for were too weak to beat joint friction. A pre-stretched elastic band along the back now pulls the finger straight every time.'],
+      ['03 / Fit', 'Clearance picked by test prints', 'Every fork slot is the same size and only the tongue thickness changes between three test sets. Any tongue fits any fork, so I kept the parts that swung best.'],
+    ],
+    gallery: [
+      ['images/finger-battery-side.jpg', 'Side view holding an AA battery, with the servo and spool at the base'],
+      ['images/finger-marshmallow.jpg', 'Wrapping a marshmallow, a soft object about 25 mm across'],
+      ['images/finger-battery.jpg', 'Holding an AA battery (14.5 mm)'],
+      ['images/finger-battery-top.jpg', 'Top view of the battery grip'],
+      ['images/finger-lipbalm.jpg', 'Holding a lip balm tube (about 15 mm)'],
+      ['images/finger-lipbalm-2.jpg', 'Lip balm grip from another angle'],
+      ['images/finger-setup.jpg', 'Full setup with the Arduino Nano and wiring'],
     ],
     sections: [
-      ['Design goal', '<p>I wanted a finger that could wrap around objects of different shapes using only one motor. Human fingers do this because the joints close in sequence and stop when they touch something. An underactuated tendon design copies that with one cable and springs.</p>'],
-      ['Joint geometry', '<p>Each segment has a fork on one end and a tongue on the other, pinned with an M3 screw. I put the pin at mid-thickness so the back stop faces and the palm-side relief faces both work around the same center. The relief planes run at 45° through the pin, so they meet at 90° of bend.</p>'],
-      ['Tendon and spool', '<p>The tendon runs through a 2 mm channel 6 mm below the pin centers. Three joints each turning 90° need about 28 mm of tendon travel. I sized the spool at a 12 mm radius so a 180° servo turn gives about 37 mm, which leaves margin.</p>'],
-      ['Designing without the parts in hand', '<p>My servo and springs were shipping home while I printed on campus, so I could not measure them first. I built tolerance into the design instead: an oversize servo pocket, round mounting holes, two clearance sets and six spring anchor holes per joint so I can tune preload during assembly.</p>'],
+      ['The goal', '<p>I wanted to build a finger that can grip objects of different shapes using only one motor. A human finger does this without thinking. The joints close one after another and each one stops when it touches something. A robot hand with one motor per joint gets heavy and expensive fast, so I wanted to see how far one motor could go.</p><p>This idea is called underactuation. There are fewer motors than joints, and the shape of the object decides how the finger closes.</p>'],
+      ['How it works', '<p>A single line runs from the fingertip down the palm side of the finger to a spool on the servo. When the servo turns, it winds the line in and the finger curls. Each joint bends wherever there is the least resistance. When one segment touches the object it stops, and the rest keep closing until the finger has wrapped around it.</p><p>An elastic band on the back of the finger pulls it straight again when the servo lets the line out.</p>'],
+      ['Joint design', '<p>Each segment has a fork on one end and a tongue on the other, held together with an M3 screw as the pin. The joints have a flat stop face so they can\'t bend backward, and relief faces that meet at 90° of bend.</p><p>To get the fit right without guessing, I printed three sets of test joints. The fork slots were all the same size and only the tongue thickness changed. That meant any tongue fit any fork, and I could mix and match to pick the joints that swung freely without wobbling.</p>'],
+      ['Sizing the tendon and spool', '<p>Three joints each bending about 90° need roughly 28 mm of line travel. I sized the spool at a 12 mm radius so the servo\'s range gives about 37 mm of travel, which leaves margin for slack and stretch.</p>'],
+      ['Building it', '<p>I printed all 15 parts in PLA at the Jackson Innovation Studio, using tree supports for the fork prongs that overhang the slots. I removed the supports by hand, dropped the servo into the base plate, glued the spool to the servo horn, then assembled the joints and routed the tendon.</p>'],
+      ['What went wrong and how I fixed it', '<ul><li><b>Joint return springs were too weak.</b> The finger stayed wherever I left it because joint friction beat the spring. I switched to a pre-stretched elastic band along the back. That returned the finger fully straight.</li><li><b>The base joint screw had no room to come out the other side.</b> A block under the base fork was in the way. I used a shorter screw threaded into the bottom prong and locked it with glue.</li><li><b>The tendon anchor at the tip didn\'t work as planned.</b> I anchored the line by wrapping it around a washer at the fingertip and gluing it.</li><li><b>Screws wouldn\'t hold the spool to the servo horn.</b> I glued the spool to the horn instead and kept the center screw for alignment.</li></ul><p>Most of these came from designing before I had the real parts in hand. In the next version I\'d fix them in CAD so the assembly goes together without workarounds.</p>'],
+      ['Control', '<p>An Arduino Nano drives the servo. I wrote a small serial interface: commands to open, close or move to any angle, and a cycle mode that opens and closes the finger a set number of times for repeat testing. The servo runs off its own battery pack with a shared ground, so the Nano stays stable under load.</p>'],
+      ['Results', '<p>The finger held a marshmallow (about 25 mm, soft), an AA battery (14.5 mm) and a lip balm tube (about 15 mm). Its useful range is roughly 8 to 25 mm cylinders and soft objects.</p><p>It closes tip first. That means small hard objects placed close to the base can get pushed away before the lower joints catch them. It works best when the object starts inside the curl of the finger.</p>'],
+      ['What I would change in v2', '<ul><li>Fix the base screw clearance and add a proper tendon anchor at the tip in CAD</li><li>Tune joint stiffness so the base joint closes first and wraps more naturally</li><li>Add a palm or opposing surface so the finger can pinch, not just wrap</li><li>Add a force sensor to measure grip strength instead of judging it by hand</li></ul>'],
     ],
-    note: 'Assembly, grip testing and cycle testing happen over Thanksgiving break. Photos and results will be added here.',
+    note: 'Photos are early shots. A video of the full grip cycle and cleaner photos are coming.',
   },
   {
-    id: 'storc', title: 'STORC Medical Device', icon: 'device', meta: 'Product Engineering Intern · June – August 2026',
+    id: 'cycloidal-actuator', title: 'Cycloidal Robot Actuator', icon: 'gear', phLabel: 'In progress',
+    meta: 'Personal project · In progress · Winter 2026–27',
+    sub: 'A 3D printed robot joint with its own test bench.',
+    tech: { 'Engineering': ['Cycloidal gear reduction', 'Actuator design', 'Test bench design'], 'Analysis & methods (planned)': ['Tolerance stack-up (RSS and Monte Carlo)', 'Torque and efficiency testing', 'Life testing'], 'Tools & technologies': ['SolidWorks', 'Python', 'Arduino Nano', 'NEMA 17 stepper', 'Load cell + HX711'] },
+    highlights: [
+      ['01 / Reduction', '10:1 in a small package', 'A wobbling disc rolls around a ring of pins. Every ten motor turns move the output one turn, trading speed for strength.'],
+      ['02 / Prediction', 'Predict the wiggle first', 'Before building I\'ll estimate how much play the gearbox will have from printing tolerances, then compare that to what I measure.'],
+      ['03 / Testing', 'My own test bench', 'A lever arm on the output presses on a load cell, so I can measure torque, play, efficiency and wear with real data.'],
+    ],
+    sections: [
+      ['Why this project', '<p>Robot joints need to be strong, compact and precise. Most hobby builds stop once the gearbox spins. I want to go further and measure how good mine actually is, and compare the results to what I predicted before building it.</p>'],
+      ['How a cycloidal drive works', '<p>An off-center cam on the motor shaft makes a bumpy disc wobble inside a ring of fixed pins. The disc has one fewer bump than there are pins, so each wobble rolls it back by one bump. With 11 pins and 10 bumps, ten motor turns give one slow and strong output turn. Pins through holes in the disc carry that motion out to the output.</p>'],
+      ['The plan', '<ul><li>Design the gearbox around a NEMA 17 stepper and standard 608 bearings</li><li>Predict backlash with a tolerance stack-up, by hand and with a Monte Carlo simulation in Python</li><li>Print, assemble and build a load cell test bench driven by an Arduino</li><li>Measure torque, backlash and efficiency, then run a life test until something wears out</li></ul>'],
+    ],
+    note: 'The build starts over winter break. Results, photos and a video will go here once testing is done.',
+  },
+  {
+    id: 'storc', title: 'STORC Medical Device', icon: 'device', img: 'images/storc-fea.jpg', fit: 'contain', gallery: [['images/storc-cad.jpg','CAD model prepared for analysis'],['images/storc-loads.jpg','Fixed constraints and applied load'],['images/storc-fea.jpg','Von Mises stress distribution']], meta: 'Product Engineering Intern · June – August 2026',
     sub: 'Medical device components for a maternal health startup.',
     stats: [['30%', 'projected cost reduction'], ['15+', 'design iterations'], ['15+', 'drawings released'], ['3', 'prototypes tested']],
     tech: { 'Engineering': ['DFM', 'GD&T', 'Material selection', 'Prototyping'], 'Analysis & methods': ['Abaqus FEA', 'Von Mises stress', 'Fit and function testing'], 'Tools & technologies': ['Fusion 360', 'Abaqus'] },
@@ -180,14 +220,17 @@ const PROJECTS = [
       ['03 / Validation', 'Checked before building', 'Ran FEA on the real load cases to find high-stress areas and fix the geometry before more prototypes.'],
     ],
     sections: [
+      ['My role', '<p>I joined a small startup team as a product engineering intern for the summer. I owned the mechanical design of two components, from early concepts through released drawings, and worked closely with the founders on cost and manufacturing decisions.</p>'],
       ['Design iteration and drawings', '<p>Both components went through 15+ revisions in Fusion 360. The released package had 15+ drawings, with GD&amp;T only on the features that locate the part.</p>'],
       ['Material and manufacturing evaluation', '<p>I compared 5+ material and manufacturing options on durability, environmental exposure, production feasibility, tooling and lead time. This found a lower cost approach that cut projected part cost by 30% without giving up performance.</p>'],
       ['Structural validation', '<ul><li>Built an Abaqus model from the CAD geometry</li><li>Applied material properties, fixed constraints and representative loads</li><li>Meshed the part and used von Mises stress to find high-stress regions</li><li>Used the results to refine the geometry before more prototypes</li></ul>'],
       ['Prototype validation', '<p>I built and tested three prototype assemblies and fed what I learned from each back into the CAD to fix fit and function issues early.</p>'],
+      ['What I learned', '<p>At a startup every design choice touches cost and schedule. I learned to check manufacturability early instead of after the design looked finished, and to use analysis to decide what to prototype next instead of printing everything.</p>'],
     ],
+    note: 'Some details and images are left out to respect confidentiality.',
   },
   {
-    id: 'durability-chamber', title: 'Durability Test Chamber', icon: 'chamber', meta: 'Energy Transport Research Lab · 2025 – 2026',
+    id: 'durability-chamber', title: 'Durability Test Chamber', icon: 'chamber', img: 'images/chamber.jpg', gallery: [['images/chamber-cad.jpg','Chamber CAD with flanges, viewports and service access'],['images/chamber.jpg','Built setup with heater supply, NI DAQ and cooled sample stage']], meta: 'Energy Transport Research Lab · 2025 – 2026',
     sub: 'Pressure vessel for accelerated condensation durability testing.',
     stats: [['60 kPa', 'steam test pressure'], ['2-axis', 'optical access'], ['NI DAQ', 'instrumented']],
     tech: { 'Engineering': ['Pressure vessel design', 'Flange and seal design', 'Instrumentation'], 'Analysis & methods': ['ASTM G154 reference', 'Leak and pressure checks'], 'Tools & technologies': ['CAD', 'NI DAQ', 'Thermocouples', 'Pressure transducers'] },
@@ -197,13 +240,15 @@ const PROJECTS = [
       ['03 / Build', 'Done means it holds pressure', 'Checked feedthroughs, coolant routing and door clearance in hardware, and called it done once it held pressure.'],
     ],
     sections: [
+      ['The problem', '<p>Engineered condenser surfaces can work well in short tests and then wear out over time. Testing that in real time takes months. The lab needed a chamber that could expose samples to steam condensation for long periods while we watched and measured them.</p>'],
       ['Design requirements', '<ul><li><b>Pressure containment:</b> flange and seal system for vacuum and pressurized steam</li><li><b>Optical access:</b> viewports along two axes</li><li><b>Sample access:</b> a service door for quick swaps</li><li><b>Instrumentation:</b> thermocouple and pressure feedthroughs placed around each measurement</li></ul>'],
       ['Build and instrumentation', '<p>Some details mattered more in hardware than they looked in CAD. I checked feedthrough placement, coolant routing to the cold plate and service door clearance during the build. The final setup has a heater supply, NI DAQ, thermocouple feedthroughs and a cooled sample stage.</p>'],
       ['Reference testing method', '<p>I used QUV weathering per ASTM G154 as the reference. That cycle mixes UV, water spray and condensation, with published acceleration factors up to 20× moderate climates. The goal was a similar correlation for pure steam condensation.</p>'],
+      ['What I learned', '<p>Designing test equipment is different from designing a product. Access, sensor placement and how easy it is to change a sample matter as much as strength. Small fit issues that look fine in CAD show up fast once you start bolting things together.</p>'],
     ],
   },
   {
-    id: 'condensation', title: 'Condensation Heat Transfer', icon: 'heat', meta: 'Undergraduate Research · October 2025 – May 2026',
+    id: 'condensation', title: 'Condensation Heat Transfer', icon: 'heat', img: 'images/condensation-loop.jpg', fit: 'contain', gallery: [['images/condensation-loop.jpg','Test loop: boiler, chamber, vacuum system and DAQ'],['images/condensation-cylinder.jpg','Conduction section with four thermocouples'],['images/condensation-htc.jpg','HTC vs subcooling, normal vs enhanced degassing']], meta: 'Undergraduate Research · October 2025 – May 2026',
     sub: 'Testing engineered surfaces for better condensers.',
     stats: [['50+', 'experiments'], ['10+', 'surfaces tested'], ['~2×', 'HTC after degassing fix']],
     tech: { 'Engineering': ['Heat transfer', 'Surface fabrication', 'Experimental design'], 'Analysis & methods': ['1D conduction heat flux', 'Root cause analysis', 'Uncertainty sources'], 'Tools & technologies': ['Thermocouples', 'Vacuum system', 'Imaging', 'Excel'] },
@@ -213,13 +258,16 @@ const PROJECTS = [
       ['03 / Root cause', 'Found a hidden bias', 'Dissolved air was lowering the measured coefficient. Better degassing recovered the expected trend and nearly doubled it.'],
     ],
     sections: [
+      ['Why it matters', '<p>Condensers are in power plants, HVAC systems and electronics cooling. If a surface can make water bead up and roll off instead of forming a film, it moves heat much better. Our lab tests surfaces that try to do that.</p>'],
+      ['My role', '<p>I ran experiments on the condensation test loop, prepared samples, logged data and analyzed the results. I also helped design the durability chamber used for longer tests.</p>'],
       ['The test loop', '<p>Steam condenses on a cooled sample inside the test chamber. Thermocouples and pressure sensors log each run, and a viewport lets me watch filmwise and dropwise condensation. I ran 50+ experiments across 10+ engineered surfaces.</p>'],
       ['Heat flux measurement', '<p>Four thermocouples on a conduction cylinder with known area and conductivity measure the gradient. PTFE insulation keeps heat flow one-dimensional. Good data depends on thermocouple placement, insulation and waiting for steady state.</p>'],
       ['Validating the rig', '<p>The coefficient kept dropping as subcooling went up. That was not random noise, it was dissolved air building up at the surface and adding resistance. After I improved the degassing process the expected trend came back and I measured nearly double the heat transfer coefficient.</p>'],
+      ['What I learned', '<p>A test rig can give you clean, repeatable numbers that are still wrong. Checking results against what physics says should happen is how I caught the degassing problem.</p>'],
     ],
   },
   {
-    id: 'novoprint', title: 'NovoPrint Robot Arm', icon: 'arm', meta: 'ASME · Hot-End Design Lead · October 2025 – Present',
+    id: 'novoprint', title: 'NovoPrint Robot Arm', icon: 'arm', img: 'images/novoprint.jpg', gallery: [['images/novoprint-mount.jpg','Hot-end mount bracket in Fusion 360'],['images/novoprint.jpg','The arm printing with the hot end at the wrist']], meta: 'ASME · Hot-End Design Lead · October 2025 – Present',
     sub: 'Multi-material hot end for a six-axis printing arm.',
     stats: [['6+', 'part subsystem'], ['8+', 'parts integrated'], ['10+', 'calibration tests']],
     tech: { 'Engineering': ['Thermal design', 'Concentricity', 'Assembly integration'], 'Analysis & methods': ['Calibration testing', 'Root cause analysis'], 'Tools & technologies': ['Fusion 360', '3D printing'] },
@@ -229,13 +277,15 @@ const PROJECTS = [
       ['03 / Thermal', 'Heat break balance', 'Enough heat to melt filament, not so much that it softens early and jams. Tuned over 10+ calibration runs.'],
     ],
     sections: [
+      ['The project', '<p>NovoPrint is an ASME student team turning a six-axis robot arm into a 3D printer. Printing with an arm means the nozzle can tilt and reach angles a normal printer can\'t. I lead the design of the hot end, the part at the wrist that melts and lays down the plastic.</p>'],
       ['The subsystem', '<p>I led the CAD for a 6+ part hot end and modeled three of the core parts. Keeping the heat break, heater block and nozzle concentric keeps the filament path smooth, so accurate geometry was a big part of the work.</p>'],
       ['Assembly and integration', '<p>I assembled and validated 8+ printed and mechanical parts. The filament tube routing was a constraint that wasn\'t obvious in CAD and had to be solved on the real arm.</p>'],
       ['Heat break thermal design', '<p>I adjusted temperature settings, measured extrusion flow and repeated until flow was consistent across the range the arm uses.</p>'],
+      ['What I learned', '<p>Leading one subsystem on a team means designing around everyone else\'s parts. Talking early with the people working on the arm and the electronics saved a lot of rework.</p>'],
     ],
   },
   {
-    id: 'powerlatch', title: 'PowerLatch', icon: 'clamp', meta: 'Course project · Product design',
+    id: 'powerlatch', title: 'PowerLatch', icon: 'clamp', img: 'images/powerlatch.jpg', fit: 'contain', gallery: [['images/powerlatch.jpg','Final assembly with adjustable grips'],['images/powerlatch-drawing.jpg','Exploded assembly drawing with parts list'],['images/powerlatch-section.jpg','Section through the side grip at the retaining pin']], meta: 'Course project · Product design',
     sub: 'Laptop clamp that holds a power bank behind the screen.',
     stats: [['10', 'part drawing package'], ['H9/d9', 'rod running fit'], ['$0.58–0.73', 'molded grip cost']],
     tech: { 'Engineering': ['Concept selection', 'Drawings', 'ISO fits'], 'Analysis & methods': ['User interviews', 'Pugh matrix', 'aPriori costing'], 'Tools & technologies': ['CAD', 'aPriori'] },
@@ -245,12 +295,15 @@ const PROJECTS = [
       ['03 / Tolerance', 'Fit by process', 'ISO fits for machined rods, a numeric tolerance for the molded ABS grip to match molding variation.'],
     ],
     sections: [
+      ['The problem', '<p>Students told us their laptop battery decides where they can study, because outlets are hard to find. A power bank helps, but it slides around and gets in the way. We wanted a clamp that holds a power bank behind the screen and fits many laptop sizes.</p>'],
+      ['Concept selection', '<p>We sketched several ideas and scored them in a Pugh matrix on fit range, ease of use, safety and cost. Spring-loaded telescoping rods won because they adjust to different screens without tools.</p>'],
       ['Drawing package', '<p>Exploded assembly, BOM, orthographic and section views, and detail drawings for each made part. Tolerances only on pin holes, rod diameters and grip depth.</p>'],
       ['Materials and cost', '<p>ABS for molded parts, aluminum tubing for rods, soft rubber pads at contact. aPriori put the side grip at $0.58 to $0.73 across five regions.</p>'],
+      ['What I learned', '<p>Tolerances should match how a part is made. A machined rod and a molded grip need different kinds of tolerances, and putting tight tolerances everywhere only adds cost.</p>'],
     ],
   },
   {
-    id: 'moldflow', title: 'Moldflow Simulation', icon: 'mold', meta: 'Course project · Manufacturing',
+    id: 'moldflow', title: 'Moldflow Simulation', icon: 'mold', img: 'images/moldflow.jpg', fit: 'contain', gallery: [['images/moldflow.jpg','Bulk temperature at end of fill'],['images/moldflow-gate.jpg','Gate location study (blue is best)'],['images/moldflow-flow.jpg','Simulated flow length vs pressure']], meta: 'Course project · Manufacturing',
     sub: 'Fixing fill and warpage on a game controller housing.',
     stats: [['3,640', 'gate locations evaluated'], ['+22.6 cm', 'flow from pressure'], ['+17.2 cm', 'flow from temperature']],
     tech: { 'Engineering': ['Injection molding', 'Gate design', 'DFM'], 'Analysis & methods': ['Dual-domain mesh', 'Spiral flow experiment'], 'Tools & technologies': ['Autodesk Moldflow'] },
@@ -260,12 +313,14 @@ const PROJECTS = [
       ['03 / Validation', 'Checked against experiment', 'A spiral flow test showed injection pressure mattered more than melt temperature.'],
     ],
     sections: [
+      ['The problem', '<p>A game controller housing has thin outer walls and thick handle sections. That mix makes it hard to fill evenly and easy to warp. The goal was to find where it would fail in molding and change the design before making a mold.</p>'],
       ['Results', '<p>Thin outer walls cooled much faster than the thick handle joints, which risks sink and warpage. Pressure was highest near the gate and dropped toward the far corners, and air traps formed where the melt front arrived last.</p>'],
       ['Validation', '<p>Raising pressure from 31 to 47 MPa at 163 °C added 22.6 cm of flow. Raising melt temperature 27 °C at 39 MPa added 17.2 cm. Simulated lengths ran longer than theory, which pointed to assumptions in the theoretical model.</p>'],
+      ['What I learned', '<p>Simulation is most useful when you check it against something real. The spiral flow test told me which process setting actually mattered.</p>'],
     ],
   },
   {
-    id: 'cnc', title: 'CNC Machining & CAM', icon: 'cnc', meta: 'Course project · Manufacturing',
+    id: 'cnc', title: 'CNC Machining & CAM', icon: 'cnc', img: 'images/cnc.jpg', fit: 'contain', gallery: [['images/cnc.jpg','Roughing and finishing toolpaths'],['images/cnc-stock.jpg','Stock model and work coordinate setup'],['images/cnc-cavity.jpg','Mold cavity after material removal simulation']], meta: 'Course project · Manufacturing',
     sub: 'Mold cavity designed and programmed for machining.',
     stats: [['4', 'machining operations'], ['1/16 in', 'min inside radius'], ['2°', 'min draft']],
     tech: { 'Engineering': ['Design for machining', 'Toolpath planning'], 'Analysis & methods': ['Material removal simulation', 'Collision checks'], 'Tools & technologies': ['Fusion 360 CAM', 'G-code'] },
@@ -275,8 +330,10 @@ const PROJECTS = [
       ['03 / Verify', 'Simulate before cutting', 'Ran material removal sims to catch collisions and confirm the work coordinates.'],
     ],
     sections: [
+      ['The goal', '<p>Design a mold cavity that can actually be machined, then program the toolpaths to cut it. A cavity that looks fine in CAD can be impossible to cut if the corners are too sharp or the walls have no draft.</p>'],
       ['Cycle time', '<ul><li>Roughing: 4:38</li><li>Re-roughing: 10:14</li><li>Contour finishing: 3:36</li><li>Horizontal finishing: 5:18</li></ul>'],
       ['Tool entry', '<p>Lead-in, lead-out, plunge and ramp moves controlled how the tool entered the stock, which cut tool load and smoothed the process.</p>'],
+      ['What I learned', '<p>Thinking about the cutting tool while designing saves a lot of time later. Small choices like corner radius and draft decide whether a part is easy or hard to make.</p>'],
     ],
   },
   {
@@ -288,20 +345,29 @@ const PROJECTS = [
       ['02 / Compare', 'Four configurations', 'Compared 2WD, 4WD, CVT and propshaft setups to find where energy goes.'],
       ['03 / Repeat', 'A method the team can reuse', 'Set up a repeatable test procedure for future cars.'],
     ],
-    sections: [],
+    sections: [
+      ['The question', '<p>Every bit of energy lost in the drivetrain is speed and acceleration the car doesn\'t get. The team wanted to know where those losses come from so we can focus design work where it matters.</p>'],
+      ['Coastdown testing', '<p>In a coastdown test the car gets up to speed and then rolls to a stop with no power. How quickly it slows down shows how much resistance is acting on it. Running the test with different parts of the drivetrain connected or disconnected shows how much each part adds.</p>'],
+      ['My role', '<p>I helped plan and run the tests, compared the 2WD, 4WD, CVT and propshaft configurations, and wrote the procedure down so future members can repeat it the same way.</p>'],
+      ['What\'s next', '<p>Use the results to decide which drivetrain parts to redesign first, and rerun the same test after changes to see if they helped.</p>'],
+    ],
+    note: 'Photos coming.',
   },
 ];
 
 const EXPERIENCE = [
-  { id: 'synchrony', title: 'Synchrony', icon: 'code', date: 'Aug 2026 — Present', role: 'Emerging Technology Intern', body: '<ul><li>Building Python AI tools with AWS Bedrock and agentic AI to automate security engineering workflows</li><li>Using Terraform infrastructure as code and CloudBees CI/CD to automate cloud deployments</li></ul>' },
-  { id: 'storc-exp', title: 'STORC', icon: 'device', date: 'Jun 2026 — Aug 2026', role: 'Product Engineering Intern', link: 'storc' },
-  { id: 'etl', title: 'Energy Transport Lab', icon: 'heat', date: 'Oct 2025 — May 2026', role: 'Undergraduate Research Assistant', link: 'condensation' },
-  { id: 'neurotech', title: 'NeuroTech UIUC', icon: 'vr', date: 'Sep 2025 — May 2026', role: 'Researcher', body: '<ul><li>Built a VR learning platform in Unity for MCB 460</li><li>Modeled 10+ environments and 3D assets in Blender</li><li>Programmed navigation, object interaction and data visualization in C#</li></ul>' },
+  { id: 'synchrony', title: 'Synchrony', icon: 'code', date: 'Aug 2026 — Present', role: 'Emerging Technology Intern',
+    body: '<h3>Overview</h3><p>I work part time on a security engineering team while taking classes. The team builds internal tools that make security work faster and more consistent.</p><h3>What I work on</h3><ul><li>Building Python tools that use AI to automate repetitive security engineering tasks</li><li>Using infrastructure as code and CI/CD pipelines to automate cloud deployments</li></ul><h3>What I\'ve learned</h3><p>How engineering works at a large company: code reviews, change approvals and building things other teams can rely on. It also pushed my programming skills, which I now use in my hardware projects for testing and data analysis.</p>',
+    note: 'Details are kept general to respect confidentiality.' },
+  { id: 'storc-exp', title: 'STORC', icon: 'device', img: 'images/storc-fea.jpg', fit: 'contain', date: 'Jun 2026 — Aug 2026', role: 'Product Engineering Intern', link: 'storc' },
+  { id: 'etl', title: 'Energy Transport Lab', icon: 'heat', img: 'images/chamber.jpg', date: 'Oct 2025 — May 2026', role: 'Undergraduate Research Assistant', link: 'condensation' },
+  { id: 'neurotech', title: 'NeuroTech UIUC', icon: 'vr', date: 'Sep 2025 — May 2026', role: 'Researcher',
+    body: '<h3>Overview</h3><p>NeuroTech UIUC builds technology projects related to neuroscience. Our team made a virtual reality learning platform for MCB 460, a cell and molecular biology course, so students can explore 3D models instead of reading flat diagrams.</p><h3>What I built</h3><ul><li>Built the VR platform in Unity</li><li>Modeled 10+ environments and 3D assets in Blender</li><li>Programmed navigation, object interaction and data visualization in C#</li></ul><h3>What I learned</h3><p>3D modeling for VR is a lot like CAD, but you care about how something looks and performs in real time instead of how it\'s made. It also taught me how to plan a software project around what real users need.</p>' },
 ];
 
 const TOOLS = ['SolidWorks', 'Creo', 'Fusion 360', 'CATIA', 'AutoCAD', 'ANSYS', 'Abaqus', 'Moldflow', 'Fusion CAM', 'Python', 'MATLAB', 'C#'];
 const SKILLS = [
-  ['Underactuation', 'robotic-finger'], ['DFM', 'storc'], ['FEA', 'storc'], ['GD&T', 'powerlatch'],
+  ['Underactuation', 'robotic-finger'], ['Robotics', 'robotic-finger'], ['Test Bench Design', 'cycloidal-actuator'], ['DFM', 'storc'], ['FEA', 'storc'], ['GD&T', 'powerlatch'],
   ['Pressure Vessels', 'durability-chamber'], ['Heat Transfer', 'condensation'], ['Thermal Design', 'novoprint'],
   ['Injection Molding', 'moldflow'], ['CNC / CAM', 'cnc'], ['Tolerance Analysis', 'powerlatch'],
   ['Instrumentation', 'durability-chamber'], ['Vehicle Testing', 'baja'],
@@ -323,6 +389,7 @@ function home() {
       <ul>
         <li>Mechanical engineering at the University of Illinois Urbana-Champaign, class of 2028.</li>
         <li>Previously at STORC and the Energy Transport Research Lab. Now interning at Synchrony.</li>
+        <li>Currently building a 3D printed robot actuator with its own test bench.</li>
       </ul>
       <div class="contact-links">
         <a href="mailto:ashmitgambhir@gmail.com">Email</a><span class="sep">·</span>
@@ -351,7 +418,7 @@ function home() {
   <div class="grid">
     ${EXPERIENCE.map(e => `
       <a class="card" href="#${e.link || e.id}">
-        <div class="media">${ph(e.icon, e.role)}</div>
+        <div class="media">${e.img ? `<img src="${e.img}" alt="${e.title}" class="${e.fit === 'contain' ? 'contain' : ''}">` : ph(e.icon, e.role)}</div>
         <h3>${e.title}</h3>
         <div class="date">${e.date}</div>
       </a>`).join('')}
@@ -394,6 +461,7 @@ function projectPage(p) {
       ${p.stats ? `<div class="stats">${p.stats.map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('')}</div>` : ''}
       <h2 class="h" id="top-hl">Design highlights</h2>
       <div class="hl">${p.highlights.map(([k, h, t]) => `<div><div class="meta">${k}</div><h5>${h}</h5><p>${t}</p></div>`).join('')}</div>
+      ${p.gallery ? `<h2 class="h">Gallery</h2><div class="gallery">${p.gallery.map(([src, c]) => `<figure><img src="${src}" alt="${c}" ${src.includes('finger-') ? 'style="aspect-ratio:3/4;object-fit:cover;background:none"' : ''}><figcaption>${c}</figcaption></figure>`).join('')}</div>` : ''}
       ${p.sections.length ? `<h2 class="h" id="top-wr">Technical write-up</h2>
       <div class="wr">${p.sections.map(([h, b], i) => `<h3 id="s-${i}">${i + 1}. ${h}</h3>${b}`).join('')}</div>` : ''}
       ${p.note ? `<div class="note">${p.note}</div>` : ''}
@@ -413,6 +481,7 @@ function expPage(e) {
     <div class="meta">${e.date}</div>
     <div class="d-head"><div><h1>${e.title}</h1><p>${e.role}</p></div></div>
     <div class="wr" style="margin-top:20px">${e.body}</div>
+    ${e.note ? `<div class="note">${e.note}</div>` : ''}
   </article>
   <footer>© 2026 Ashmit Gambhir.</footer>`;
 }
